@@ -38,6 +38,13 @@ public String saveEmployee(@Valid Employee employee,
         return "employees/form";
     }
 
+    if (employeeService.emailExists(employee.getEmail())
+        && employee.getId() == null) {
+
+    result.rejectValue("email", "duplicate",
+            "This email is already registered");
+    return "employees/form";
+}
     employeeService.saveEmployee(employee);
     return "redirect:/employees";
 }

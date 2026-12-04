@@ -31,4 +31,7 @@ public class EmployeeService {
     public void deleteEmployee(Long id) {
         employeeRepository.deleteById(id);
     }
+    public boolean emailExists(String email) {
+    return employeeRepository.existsByEmail(email);
+}
 }
